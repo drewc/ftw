@@ -53,7 +53,7 @@
            (default-handler req res))
        (catch (e) (http-response-write
                    res 500 '(("Content-Type" . "text/plain"))
-                   (with-output-to-string (cut display-exception e))))))
+                   (with-output-to-string "" (cut display-exception e))))))
     (def eq (endpoint-queue))
   
     (def (test-endpoint-queue-handler req res)
@@ -62,7 +62,7 @@
            (default-handler req res))
        (catch (e) (http-response-write
                    res 500 '(("Content-Type" . "text/plain"))
-                   (with-output-to-string (cut display-exception e))))))
+                   (with-output-to-string "" (cut display-exception e))))))
   
     (def (testq/GET num arg)
       (http-response-write* 200 '(("Content-Type" . "text/plain"))

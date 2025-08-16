@@ -620,7 +620,7 @@ dispatcher function attached which returns a true value if successful.
          (default-handler req res))
      (catch (e) (http-response-write
                  res 500 '(("Content-Type" . "text/plain"))
-                 (with-output-to-string (cut display-exception e))))))
+                 (with-output-to-string "" (cut display-exception e))))))
 
   (def (testq/GET num arg)
     (http-response-write* 200 '(("Content-Type" . "text/plain"))
@@ -773,7 +773,8 @@ request.
 
 #+begin_src gerbil
   (defmethod {endpoint-match-predicate endpoint}
-    (lambda (self (m (endpoint-match self)))
+    (lambda (self (m #f))
+      (unless m (set! m (endpoint-match self)))
       (cond ((string? m) (endpoint-pregexp-match-predicate self))
             ((procedure? m) m)
             (#t (error "Endpoint Match is not a string or a procedure")))))
@@ -882,7 +883,7 @@ Now a simple handler to register with the existing mux.
          (default-handler req res))
      (catch (e) (http-response-write
                  res 500 '(("Content-Type" . "text/plain"))
-                 (with-output-to-string (cut display-exception e))))))
+                 (with-output-to-string "" (cut display-exception e))))))
 #+end_src
 Let's make sure it works! 
 

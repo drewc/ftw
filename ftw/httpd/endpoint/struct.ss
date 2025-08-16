@@ -22,7 +22,8 @@
         (let ((groups (pregexp-match (endpoint-match endpoint) path)))
           (and groups (cdr groups)))))
     (defmethod {endpoint-match-predicate endpoint}
-      (lambda (self (m (endpoint-match self)))
+      (lambda (self (m #f))
+        (unless m (set! m (endpoint-match self)))
         (cond ((string? m) (endpoint-pregexp-match-predicate self))
               ((procedure? m) m)
               (#t (error "Endpoint Match is not a string or a procedure")))))
